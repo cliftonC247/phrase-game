@@ -39,7 +39,7 @@ h1{margin:0 0 8px;font-size:clamp(30px,5vw,48px)}
 <section id="highScoresScreen" class="screen-hidden"><h2>🏆 High Scores</h2><div class="high-scores"><table id="highScoreTable"><thead><tr><th>Rank</th><th>Score</th><th>Attempts</th></tr></thead><tbody id="highScoreBody"></tbody></table></div><button id="backToGame" class="action">← Back to Game</button></section>
 </main>
 <script>
-const phrases=["YOU CAN'T HANDLE THE TRUTH","MAY THE FORCE BE WITH YOU","THERE'S NO PLACE LIKE HOME","I'LL BE BACK","TO INFINITY AND BEYOND"];
+const phrases=["YOU CAN'T HANDLE THE TRUTH","MAY THE FORCE BE WITH YOU","THERE'S NO PLACE LIKE HOME","SHOW ME THE MONEY","TO INFINITY AND BEYOND"];
 let phrase=[],currentIndex=0,remainingPhrases=[],completedPhrases=0,score=0,attempts=0,correctCount=0,wrongCount=0,audioContext;
 const $=id=>document.getElementById(id),phraseArea=$('phraseArea'),wordBank=$('wordBank'),message=$('message'),playAgain=$('playAgain'),newGame=$('newGame'),gameScreen=$('gameScreen'),highScoresScreen=$('highScoresScreen'),highScoreBody=$('highScoreBody');
 function getHighScores(){try{return JSON.parse(localStorage.getItem('famousPhraseHighScores')||'[]')}catch(e){return[]}}
