@@ -92,13 +92,16 @@
   }
   .hint { margin-top: 35px; color: #90a8c4; font-size: 14px; }
 
-  .high-scores { margin: 28px auto 0; max-width: 520px; background: rgba(0,0,0,.18); border-radius: 16px; padding: 18px 22px; }
+      .high-scores { margin: 28px auto 0; max-width: 520px; background: rgba(0,0,0,.18); border-radius: 16px; padding: 18px 22px; }
   .high-scores h2 { margin: 0 0 12px; font-size: 22px; color: #ffd86b; }
   #highScoreTable { width: 100%; border-collapse: collapse; }
   #highScoreTable th, #highScoreTable td { padding: 8px 10px; border-bottom: 1px solid rgba(255,255,255,.12); }
   #highScoreTable th { color: #a9c8ed; font-size: 14px; }
   #highScoreTable td { font-weight: 600; }
-  #newGame { display:none; margin:14px auto 0; border:0; border-radius:14px; padding:14px 28px; font-size:19px; font-weight:700; background:#ffd86b; color:#312500; cursor:pointer; }
+      .nav-button { margin: 22px auto 0; border:0; border-radius:14px; padding:14px 28px; font-size:19px; font-weight:700; background:#ffd86b; color:#312500; cursor:pointer; touch-action:manipulation; }
+    #scoresScreen { display:none; }
+    #scoresScreen .high-scores { margin-top:24px; }
+    #newGame { display:none; margin:14px auto 0; border:0; border-radius:14px; padding:14px 28px; font-size:19px; font-weight:700; background:#ffd86b; color:#312500; cursor:pointer; }
 
   /* Mobile and iPhone improvements */
   html { -webkit-text-size-adjust: 100%; }
@@ -173,7 +176,13 @@
   <div id="message" aria-live="polite"></div>
   <button id="playAgain">Next Phrase</button>
   <button id="newGame">Start New Game</button>
-  <div class="high-scores">
+      <button id="showScores" class="nav-button" type="button">🏆 High Scores</button>
+    <div class="hint">Wrong word? You'll hear a beep. Complete the phrase to move on.</div>
+  </main>
+  <main class="game" id="scoresScreen" aria-label="High scores screen">
+    <h1>🏆 High Scores</h1>
+    <div class="subtitle">Your best completed games</div>
+    <div class="high-scores">
     <h2>🏆 High Scores</h2>
     <table id="highScoreTable">
       <thead><tr><th>Rank</th><th>Score</th><th>Attempts</th></tr></thead>
@@ -181,10 +190,23 @@
     </table>
   </div>
 
-  <div class="hint">Wrong word? You'll hear a beep. Complete the phrase to move on.</div>
+  <button id="backToGame" class="nav-button" type="button">← Back to Game</button>
 </main>
 <script>
-const phrases = [
+  const gameScreen = document.querySelector('main.game');
+  const scoresScreen = document.getElementById('scoresScreen');
+  document.getElementById('showScores').addEventListener('click', () => {
+    renderHighScores();
+    gameScreen.style.display = 'none';
+    scoresScreen.style.display = 'block';
+    window.scrollTo(0, 0);
+  });
+  document.getElementById('backToGame').addEventListener('click', () => {
+    scoresScreen.style.display = 'none';
+    gameScreen.style.display = 'block';
+    window.scrollTo(0, 0);
+  });
+  const phrases = [
   "YOU CAN'T HANDLE THE TRUTH",
   "MAY THE FORCE BE WITH YOU",
   "THERE'S NO PLACE LIKE HOME",
